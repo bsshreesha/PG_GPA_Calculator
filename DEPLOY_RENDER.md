@@ -43,6 +43,8 @@ For a disk mounted at `/var/data`, add these in Render → Environment:
 | `PROFILE_UPLOAD_DIR` | `/var/data/uploads/profiles` |
 | `FLASK_DEBUG` | `0` |
 
+The profile-photo templates now use an authenticated `/profile-photo/<filename>` route backed by `PROFILE_UPLOAD_DIR`. This is necessary because the persistent profile directory is outside Flask's public `static/` directory. A student can request only the photo filename currently associated with their own account.
+
 Keep `SECRET_KEY` unchanged across deploys; rotating it logs users out. Do not set `ADMIN_USERNAME` / `ADMIN_PASSWORD` unless you intentionally want the startup bootstrap to create or reset that account. SuperAdmin creation/reset remains available with the Flask CLI command in the README.
 
 ## 5. Move the existing production data safely
