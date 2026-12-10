@@ -6,7 +6,7 @@
 <div class="profile-card profile-card-wide">
   <div class="profile-header">
     <div class="profile-avatar-wrap">
-      {% if user['profile_photo'] %}<img class="profile-avatar-img" src="{{ url_for('static',filename='uploads/profiles/'+user['profile_photo']) }}" alt="Profile photo">
+      {% if user['profile_photo'] %}<img class="profile-avatar-img" src="{{ url_for('profile_photo',filename=user['profile_photo']) }}" alt="Profile photo">
       {% else %}<div class="profile-avatar">{{ user['full_name'][:1]|upper }}</div>{% endif %}
     </div>
     <div class="profile-id"><h2>{{ user['full_name'] }}</h2><span>{{ user['usn'] }} · Scheme {{ user['scheme'] }}</span><small class="d-block text-secondary mt-1">{{ user['college_name'] or 'College not resolved' }}</small></div>
@@ -17,7 +17,7 @@
         <label class="form-label" for="profile_photo">Profile photo</label>
         <div class="profile-upload-box" id="profileUploadBox">
           <div class="profile-upload-preview" id="profilePhotoPreview">
-            {% if user['profile_photo'] %}<img src="{{ url_for('static',filename='uploads/profiles/'+user['profile_photo']) }}" alt="Current profile photo" id="profilePreviewImage">
+            {% if user['profile_photo'] %}<img src="{{ url_for('profile_photo',filename=user['profile_photo']) }}" alt="Current profile photo" id="profilePreviewImage">
             {% else %}<span class="profile-upload-placeholder" id="profilePreviewPlaceholder"><i class="bi bi-person-circle"></i></span>{% endif %}
           </div>
           <div class="profile-upload-copy"><strong id="profileFileName">{{ 'Current profile photo' if user['profile_photo'] else 'No photo selected' }}</strong><span>Choose a clear JPG, PNG or WEBP image. Maximum file size: 3 MB.</span></div>
