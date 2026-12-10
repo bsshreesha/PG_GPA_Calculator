@@ -2,7 +2,7 @@ import os, re, json, sqlite3, uuid, secrets, hmac
 import click
 from functools import wraps
 from pathlib import Path
-from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, make_response, abort
+from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, make_response, abort, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
@@ -21,7 +21,12 @@ UPLOAD_DIR = Path(
 DATABASE.parent.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'replace-with-a-long-random-secret-before-deployment')
+_secret_key = os.environ.get('SECRET_KEY', '')
+if os.environ.get('RENDER') == 'true' and len(_secret_key) < 32:
+    raise RuntimeError('Set a stable SECRET_KEY of at least 32 characters in Render Environment.')
+if not _secret_key:
+    _secret_key = 'local-development-only-change-before-deployment'
+app.secret_key = _secret_key
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=os.environ.get('COOKIE_SECURE','0') == '1', MAX_CONTENT_LENGTH=4*1024*1024)
 ADMIN_LOGIN_PATH = os.environ.get('ADMIN_LOGIN_PATH', '/admin/login').rstrip('/') or '/admin/login'
 if not ADMIN_LOGIN_PATH.startswith('/'): ADMIN_LOGIN_PATH = '/' + ADMIN_LOGIN_PATH
@@ -410,6 +415,16 @@ def scheme():
             with db() as con: con.execute('UPDATE users SET scheme=? WHERE id=?',(s,u['id'])); con.execute('DELETE FROM marks WHERE user_id=? AND semester IN (3,4)',(u['id'],)); con.commit()
             ensure_scheme_rows(u['id'],s); flash('Scheme updated. Semester III and IV marks were reset to prevent mixing assessment structures.','success'); return redirect(url_for('scheme'))
     return render_template('scheme.html',selected=u['scheme'])
+
+@app.route('/profile-photo/<filename>')
+@login_required
+def profile_photo(filename):
+    """Serve only the signed-in student's own profile image from the configured upload store."""
+    safe_name = secure_filename(filename or '')
+    user = current_user()
+    if not safe_name or safe_name != filename or not user or user['profile_photo'] != safe_name:
+        abort(404)
+    return send_from_directory(UPLOAD_DIR, safe_name, conditional=True)
 
 @app.route('/profile',methods=['GET','POST'])
 @login_required
