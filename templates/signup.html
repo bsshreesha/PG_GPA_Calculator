@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sign up | M.Tech DS Portal{% endblock %}
+{% block auth_content %}
+<div class="auth-card auth-card-wide auth-card-signup">
+  <div class="auth-brand"><span class="brand-icon">DS</span><div><b>M.Tech Data Science</b><small>VTU STUDENT PORTAL</small></div></div>
+  <div class="auth-intro"><span class="eyebrow">STUDENT REGISTRATION</span><h1>Create your account.</h1><p>Register using your VTU USN. Your college, branch and programme are identified from the USN master data.</p></div>
+  <form method="post" autocomplete="off" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label" for="usn">University Seat Number (USN)</label><input id="usn" class="form-control text-uppercase" name="usn" required maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. 1JS25SDS01"></div>
+      <div class="col-12 usn-preview d-none" id="usnPreview"><div><small>COLLEGE</small><b id="previewCollege">—</b></div><div><small>BRANCH</small><b id="previewBranch">—</b></div><div><small>PROGRAMME</small><b id="previewProgramme">—</b></div></div>
+      <div class="col-12"><label class="form-label" for="full_name">Full name</label><input id="full_name" class="form-control" name="full_name" required minlength="3" autocomplete="off" placeholder="Enter your full name"></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email address</label><input id="email" class="form-control" type="email" name="email" required autocomplete="off" placeholder="name@example.com"></div>
+      <div class="col-md-6"><label class="form-label" for="phone">Mobile number</label><input id="phone" class="form-control phone-control" type="tel" name="phone_display" required autocomplete="off" placeholder="Enter mobile number"><input type="hidden" name="phone_e164" id="phone_e164"></div>
+      <div class="col-md-6"><label class="form-label" for="password">Password</label><div class="input-group password-group"><input id="password" class="form-control" type="password" name="password" minlength="8" required autocomplete="off"><button class="btn btn-outline-secondary password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>
+      <div class="col-md-6"><label class="form-label" for="confirm_password">Confirm password</label><div class="input-group password-group"><input id="confirm_password" class="form-control" type="password" name="confirm_password" minlength="8" required autocomplete="off"><button class="btn btn-outline-secondary password-toggle" type="button" data-password-toggle="confirm_password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>
+      <div class="col-12"><label class="form-label fw-bold">Academic curriculum scheme <span class="text-danger">*</span></label><div class="scheme-choice">
+        <label class="scheme-option"><input type="radio" name="academic_scheme" value="2024" required><span><b>2024 Scheme</b><small>Choose this if your admission is governed by the VTU 2024 curriculum.</small></span></label>
+        <label class="scheme-option"><input type="radio" name="academic_scheme" value="2026" required disabled><span><b>2026 Scheme</b><small>Choose this if your admission is governed by the VTU 2026 curriculum.</small></span></label>
+      </div></div>
+      <div class="col-12"><label class="form-label fw-bold">Internship / project pathway <span class="text-danger">*</span></label><div class="scheme-choice">
+        <label class="scheme-option"><input type="radio" name="scheme" value="A" required><span><b>Scheme A</b><small>Teaching, IT & Research Internship (1 year) + 3 online courses</small><em>Sem III: 3 + 9 credits · Sem IV: 12 + 16 credits</em></span></label>
+        <label class="scheme-option"><input type="radio" name="scheme" value="B" required><span><b>Scheme B</b><small>Industry Internship (6 months) + 3 online courses</small><em>Sem III: 11 + 9 credits · Sem IV: 20 project credits</em></span></label>
+      </div></div>
+      <div class="col-12"><button class="btn btn-primary w-100 py-2" type="submit">Create account <i class="bi bi-arrow-right ms-1"></i></button></div>
+    </div>
+  </form>
+  <p class="text-center small mt-4 mb-0">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}

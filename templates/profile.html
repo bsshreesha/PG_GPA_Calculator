@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}My profile | M.Tech DS Portal{% endblock %}
+{% block page_heading %}My profile{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><span class="eyebrow">ACCOUNT SETTINGS</span><h1>My profile</h1><p>Keep your personal and contact information up to date.</p></div></div>
+<div class="profile-card profile-card-wide">
+  <div class="profile-header">
+    <div class="profile-avatar-wrap">
+      {% if user['profile_photo'] %}<img class="profile-avatar-img" src="{{ url_for('static',filename='uploads/profiles/'+user['profile_photo']) }}" alt="Profile photo">
+      {% else %}<div class="profile-avatar">{{ user['full_name'][:1]|upper }}</div>{% endif %}
+    </div>
+    <div class="profile-id"><h2>{{ user['full_name'] }}</h2><span>{{ user['usn'] }} · Scheme {{ user['scheme'] }}</span><small class="d-block text-secondary mt-1">{{ user['college_name'] or 'College not resolved' }}</small></div>
+  </div>
+  <form method="post" enctype="multipart/form-data" autocomplete="off" class="mt-4 profile-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3 profile-fields">
+      <div class="col-12 profile-photo-field">
+        <label class="form-label" for="profile_photo">Profile photo</label>
+        <div class="profile-upload-box" id="profileUploadBox">
+          <div class="profile-upload-preview" id="profilePhotoPreview">
+            {% if user['profile_photo'] %}<img src="{{ url_for('static',filename='uploads/profiles/'+user['profile_photo']) }}" alt="Current profile photo" id="profilePreviewImage">
+            {% else %}<span class="profile-upload-placeholder" id="profilePreviewPlaceholder"><i class="bi bi-person-circle"></i></span>{% endif %}
+          </div>
+          <div class="profile-upload-copy"><strong id="profileFileName">{{ 'Current profile photo' if user['profile_photo'] else 'No photo selected' }}</strong><span>Choose a clear JPG, PNG or WEBP image. Maximum file size: 3 MB.</span></div>
+          <div class="profile-upload-actions">
+            <label class="btn btn-outline-primary profile-choose-btn" for="profile_photo"><i class="bi bi-upload me-1"></i>Choose photo</label>
+            <button class="btn btn-light border profile-clear-btn" type="button" id="clearProfilePhoto" {% if not user['profile_photo'] %}hidden{% endif %}>Remove selection</button>
+          </div>
+          <input class="profile-file-input" type="file" id="profile_photo" name="profile_photo" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" autocomplete="off" aria-describedby="profilePhotoHelp">
+        </div>
+        <div class="form-text" id="profilePhotoHelp">The preview updates before you save. Your existing photo remains until you save a replacement.</div>
+      </div>
+      <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" value="{{ user['full_name'] }}" required minlength="3" autocomplete="off"></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" value="{{ user['email'] }}" required autocomplete="off"></div>
+      <div class="col-md-6"><label class="form-label" for="phone">Mobile number</label><input class="form-control phone-control" id="phone" type="tel" name="phone_display" value="{{ user['phone'] or '' }}" autocomplete="off" placeholder="Enter mobile number"><input type="hidden" name="phone_e164" id="phone_e164" value="{{ user['phone'] or '' }}"><div class="form-text">Country code selector is enabled; India (+91) is the default.</div></div>
+      <div class="col-md-6"><label class="form-label">University Seat Number</label><input class="form-control" value="{{ user['usn'] }}" disabled autocomplete="off"><div class="form-text">USN cannot be changed after registration.</div></div>
+      <div class="col-md-6"><label class="form-label">College (from USN)</label><input class="form-control" value="{{ user['college_name'] or 'Not resolved' }}" disabled autocomplete="off"></div>
+      <div class="col-md-6"><label class="form-label">Branch / Specialization (from USN)</label><input class="form-control" value="{{ user['branch_name'] or 'Not resolved' }}" disabled autocomplete="off"></div>
+      <div class="col-md-6"><label class="form-label">Programme</label><input class="form-control" value="{{ user['programme_name'] or 'Not resolved' }}" disabled autocomplete="off"></div>
+      <div class="col-12 d-flex flex-wrap gap-2 pt-2 profile-form-actions"><button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-1"></i>Save profile</button><a class="btn btn-light border" href="{{ url_for('dashboard') }}">Cancel</a></div>
+    </div>
+  </form>
+</div>
+{% endblock %}

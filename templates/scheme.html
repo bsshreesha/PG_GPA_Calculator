@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Scheme selection | M.Tech DS Portal{% endblock %}
+{% block page_heading %}Scheme selection{% endblock %}
+{% block content %}
+{% if academic_mode %}
+<div class="page-title-row"><div><span class="eyebrow">CURRICULUM SETTINGS</span><h1>Change academic scheme</h1><p>Your academic scheme determines which branch-wise subjects and elective options are displayed in Semesters I and II.</p></div></div>
+<form method="post" autocomplete="off" onsubmit="return confirm('Changing academic curriculum clears Semester I and II marks and elective choices. Continue?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="scheme-page-grid">
+<label class="scheme-page-card"><input type="radio" name="academic_scheme" value="2024" {% if academic_selected=='2024' %}checked{% endif %}><div class="scheme-card-content"><span class="scheme-label">2024 SCHEME</span><h2>VTU 2024 Curriculum</h2><p>Subjects and electives mapped by the administrator for your branch under the 2024 curriculum.</p></div></label>
+<label class="scheme-page-card"><input type="radio" name="academic_scheme" value="2026" {% if academic_selected=='2026' %}checked{% endif %}><div class="scheme-card-content"><span class="scheme-label">2026 SCHEME</span><h2>VTU 2026 Curriculum</h2><p>Subjects and electives mapped by the administrator for your branch under the 2026 curriculum.</p></div></label>
+</div><div class="alert alert-warning small mt-3"><b>Important:</b> Changing academic curriculum clears Semester I and II marks and elective choices to prevent mixing records from different curricula.</div><button class="btn btn-primary mt-2">Save academic scheme</button></form>
+{% else %}
+<div class="page-title-row"><div><span class="eyebrow">INTERNSHIP / PROJECT PATHWAY</span><h1>Select your pathway</h1><p>Your selection controls Semester III and IV internship and project credits.</p></div></div>
+<form method="post" autocomplete="off"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="scheme-page-grid">
+<label class="scheme-page-card"><input type="radio" name="scheme" value="A" {% if selected=='A' %}checked{% endif %}><div class="scheme-card-content"><span class="scheme-label">SCHEME A</span><h2>Teaching, IT & Research Internship</h2><p>One-year internship with three 3-credit online courses.</p><div class="allocation-row"><span>Sem III · MINT384 internship</span><b>3 credits</b></div><div class="allocation-row"><span>Sem III · MSCS311 / 312 / 313</span><b>9 credits</b></div><div class="allocation-row"><span>Sem IV · MINT481 internship</span><b>12 credits</b></div><div class="allocation-row"><span>Sem IV · MPRJ482 project</span><b>16 credits</b></div></div></label>
+<label class="scheme-page-card"><input type="radio" name="scheme" value="B" {% if selected=='B' %}checked{% endif %}><div class="scheme-card-content"><span class="scheme-label">SCHEME B</span><h2>Industry Internship</h2><p>Six-month industry internship with three 3-credit online courses.</p><div class="allocation-row"><span>Sem III · MINT384 internship</span><b>11 credits</b></div><div class="allocation-row"><span>Sem III · MSCS311 / 312 / 313</span><b>9 credits</b></div><div class="allocation-row"><span>Sem IV · MPRJ481 project</span><b>20 credits</b></div></div></label>
+</div><div class="alert alert-warning small mt-3"><b>Important:</b> Changing the pathway resets existing Semester III and IV marks because the course structure changes. Semester I and II records remain unchanged.</div><button class="btn btn-primary mt-2">Save selected pathway</button></form>
+{% endif %}
+{% endblock %}

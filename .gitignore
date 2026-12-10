@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+portal.db
+.env
+
+private_uploads/
