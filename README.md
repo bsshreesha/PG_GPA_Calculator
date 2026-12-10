@@ -101,3 +101,8 @@ The portal is intentionally limited to semester-based academic management. Stude
 Document-library uploads, academic-note creation, note attachments, and their student-facing pages are disabled and removed from the navigation. Existing legacy database tables and previously stored resource files are not deleted during upgrade; they are retained only to avoid destructive changes to an existing installation. They are not accessible through the current application routes. Profile editing and profile-photo upload are unchanged.
 
 The application request-size limit is set for profile-photo uploads (3 MB photo limit plus multipart overhead). Back up `portal.db` before upgrading and preserve the profile upload directory.
+
+
+## Render deployment
+
+See [DEPLOY_RENDER.md](DEPLOY_RENDER.md) for the existing-service deployment configuration, Gunicorn start command, persistent disk requirements, database/photo migration precautions, and smoke-test checklist. Do not change the database path to a new disk until the current live database and profile photos have been backed up and copied to that disk.

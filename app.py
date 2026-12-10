@@ -7,9 +7,18 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / 'portal.db'
 DATA_DIR = BASE_DIR / 'data'
-UPLOAD_DIR = BASE_DIR / 'static' / 'uploads' / 'profiles'
+
+# Keep local development unchanged, but allow Render to store state on a
+# persistent disk through environment-configured absolute paths.
+DATABASE = Path(os.environ.get('DATABASE_PATH', str(BASE_DIR / 'portal.db'))).expanduser()
+UPLOAD_DIR = Path(
+    os.environ.get(
+        'PROFILE_UPLOAD_DIR',
+        str(BASE_DIR / 'static' / 'uploads' / 'profiles')
+    )
+).expanduser()
+DATABASE.parent.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'replace-with-a-long-random-secret-before-deployment')
@@ -42,7 +51,7 @@ def parse_usn(usn):
     return {'usn':usn,'college_code':cc,'college_name':COLLEGES[cc].strip(),'branch_code':bc,'branch_name':branch,'programme_code':pc,'programme_name':PROGRAMMES.get(pc,programme)}
 
 def db():
-    con=sqlite3.connect(DATABASE); con.row_factory=sqlite3.Row; con.execute('PRAGMA foreign_keys=ON'); return con
+    con=sqlite3.connect(DATABASE, timeout=30); con.row_factory=sqlite3.Row; con.execute('PRAGMA foreign_keys=ON'); con.execute('PRAGMA busy_timeout=30000'); return con
 
 def init_db():
     with db() as con:
@@ -697,4 +706,4 @@ def too_large(e):
     return 'Request too large.', 413
 
 init_db()
-if __name__=='__main__': app.run(debug=os.environ.get('FLASK_DEBUG','0')=='1',host='127.0.0.1',port=int(os.environ.get('PORT',5000)))
+if __name__=='__main__': app.run(debug=os.environ.get('FLASK_DEBUG','0')=='1',host='0.0.0.0',port=int(os.environ.get('PORT',5000)))
